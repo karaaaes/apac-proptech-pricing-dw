@@ -1,0 +1,8 @@
+dlt[bigquery,sql_database]==1.8.1
+psycopg2-binary==2.9.10
+SQLAlchemy==2.0.38
+pyarrow>=17.0.0,<18
+pandas==2.2.3
+httpx==0.28.1
+tenacity==9.0.0
+python-dotenv==1.0.1

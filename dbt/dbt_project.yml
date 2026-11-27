@@ -1,0 +1,17 @@
+name: 'apac_proptech_dw'
+version: '1.0.0'
+config-version: 2
+
+profile: 'apac_proptech_dw'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+
+models:
+  apac_proptech_dw:
+    staging:
+      +schema: silver_proptech
+      +materialized: view
+    marts:
+      +schema: gold_proptech
+      +materialized: table

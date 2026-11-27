@@ -1,0 +1,6 @@
+.git
+.env
+credentials/
+data/
+dbt/target/
+dbt/logs/

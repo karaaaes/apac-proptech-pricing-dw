@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: proptech_postgres
+    env_file: .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_oltp_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks: [proptech_de_net]
+
+  extractor:
+    build:
+      context: .
+      dockerfile: docker/extractor.Dockerfile
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data:ro
+      - ./credentials/gcp-key.json:/app/secrets/gcp-key.json:ro
+      - dlt_state:/home/appuser/.dlt
+    networks: [proptech_de_net]
+
+  dbt:
+    build:
+      context: .
+      dockerfile: docker/dbt.Dockerfile
+    env_file: .env
+    volumes:
+      - ./dbt:/app/dbt
+      - ./credentials/gcp-key.json:/app/secrets/gcp-key.json:ro
+    networks: [proptech_de_net]
+
+volumes:
+  pg_oltp_data:
+  dlt_state:
+
+networks:
+  proptech_de_net:
+    driver: bridge
