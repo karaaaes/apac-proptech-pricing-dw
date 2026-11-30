@@ -1,0 +1,21 @@
+name: PropTech DW CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  docker-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Docker Images Build Cleanly
+        run: docker compose build extractor dbt
+
+      - name: Lint BigQuery SQL Models (SQLFluff)
+        run: |
+          docker compose run --rm --entrypoint sqlfluff dbt \
+            lint /app/dbt/models --dialect bigquery

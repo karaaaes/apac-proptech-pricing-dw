@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw_proptech
+    schema: raw_proptech
+    tables:
+      - name: raw_pg_listings
+        loaded_at_field: updated_at
+        freshness:
+          warn_after:
+            count: 24
+            period: hour
+      - name: raw_pg_calendar
+      - name: raw_au_sg_holidays
+      - name: raw_weather_baseline
+      - name: raw_fx_rates
