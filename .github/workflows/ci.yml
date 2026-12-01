@@ -12,10 +12,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Prepare CI Env & Dummy Credentials
+        run: |
+          if [ -f .env.example ]; then
+            cp .env.example .env
+          else
+            touch .env
+          fi
+          mkdir -p credentials
+          echo '{}' > credentials/gcp-key.json
+
       - name: Verify Docker Images Build Cleanly
         run: docker compose build extractor dbt
 
       - name: Lint BigQuery SQL Models (SQLFluff)
         run: |
-          docker compose run --rm --entrypoint sqlfluff dbt \
+          docker compose run --rm --no-deps --entrypoint sqlfluff dbt \
             lint /app/dbt/models --dialect bigquery
