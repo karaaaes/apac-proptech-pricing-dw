@@ -117,16 +117,22 @@ flowchart LR
 - `relationships` referential integrity from `fct_daily_rental_pricing.property_scd_sk` → `dim_property_scd2.property_scd_sk`
 - `dbt_utils.expression_is_true` verifying `effective_price_usd > 0`
 
-### Verified Day-1 vs Day-2 SCD Type 2 Output (BigQuery Sample)
+### Verified Day-2 Incremental Run & SCD Type 2 Proof
+
+#### Day-2 Incremental Ingestion Log (Only 2,472 Changed Listings Appended; 4.45M Calendar Rows Skipped)
+![Day-2 Incremental Terminal Log](docs/images/day2_incremental_terminal.png)
+
+#### BigQuery Studio Verification (`gold_proptech.dim_property_scd2` in `australia-southeast1`)
+![BigQuery Studio SCD Type 2 Verification](docs/images/bq_scd2_query_and_results.png)
 
 | `listing_id` | `city` | `neighbourhood` | `base_price_local` | `minimum_nights` | `valid_from` (UTC) | `valid_to` (UTC) | `is_current` |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :---: |
-| `47100` | Melbourne | Yarra | `187.00` | `4` | `2026-11-30 03:36:52` | `2026-11-30 08:56:51` | `false` |
-| `47100` | Melbourne | Yarra | `215.05` *(+15%)* | `5` *(+1)* | `2026-11-30 08:56:51` | `NULL` | `true` |
-| `200800` | Sydney | Randwick | `140.33` | `2` | `2026-11-30 03:36:52` | `2026-11-30 08:56:51` | `false` |
-| `200800` | Sydney | Randwick | `161.38` *(+15%)* | `3` *(+1)* | `2026-11-30 08:56:51` | `NULL` | `true` |
-| `249100` | Sydney | North Sydney | `170.00` | `2` | `2026-11-30 03:36:52` | `2026-11-30 08:56:51` | `false` |
-| `249100` | Sydney | North Sydney | `195.50` *(+15%)* | `3` *(+1)* | `2026-11-30 08:56:51` | `NULL` | `true` |
+| `1584760` | Sydney | Manly | `287.33` | `2` | `2026-11-30 03:36:52` | `2026-11-30 08:56:51` | `false` |
+| `1584760` | Sydney | Manly | `330.43` *(+15%)* | `3` *(+1)* | `2026-11-30 08:56:51` | `NULL` | `true` |
+| `6369380` | Melbourne | Yarra Ranges | `480.00` | `1` | `2026-11-30 03:36:52` | `2026-11-30 08:56:51` | `false` |
+| `6369380` | Melbourne | Yarra Ranges | `552.00` *(+15%)* | `2` *(+1)* | `2026-11-30 08:56:51` | `NULL` | `true` |
+| `12261620` | Singapore | Jurong West | `138.11` | `92` | `2026-11-30 03:36:52` | `2026-11-30 08:56:51` | `false` |
+| `12261620` | Singapore | Jurong West | `158.83` *(+15%)* | `14` | `2026-11-30 08:56:51` | `NULL` | `true` |
 
 ---
 
